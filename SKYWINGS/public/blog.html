@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SKYWINGS ACID RADIO — 塔台日誌。霓虹城市指南、賽博飛行技巧。">
+  <title>SKYWINGS // 塔台日誌</title>
+  <link rel="stylesheet" href="assets/css/base.css">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/navigation.css"><link rel="stylesheet" href="assets/css/journal.css"><link rel="stylesheet" href="assets/css/regions.css"><link rel="stylesheet" href="assets/css/map-preview.css"></head>
+<body class="bg-acid-black text-acid-green font-mono antialiased scanlines selection:bg-acid-pink selection:text-acid-black">
+
+  <!-- NAVBAR（同 index，BLOG 為 active） -->
+  <nav class="border-b-2 border-acid-green bg-acid-black sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <span class="w-8 h-8 bg-acid-green text-acid-black flex items-center justify-center text-sm font-bold">S</span>
+          <span class="text-lg font-bold tracking-[0.3em] uppercase glitch-hover">SKYWINGS</span>
+          <span class="text-[10px] text-acid-pink tracking-widest hidden sm:inline">// ACID RADIO</span>
+        </a>
+        <div class="hidden md:flex items-center gap-1 text-xs tracking-widest">
+          <a href="index.html" class="px-3 py-2 border border-acid-green/40 text-acid-green/60 hover:border-acid-green hover:text-acid-green">01_HOME</a>
+          <a href="services.html" class="px-3 py-2 border border-acid-green/40 text-acid-green/60 hover:border-acid-green hover:text-acid-green">02_SERVICES</a>
+          <a href="blog.html" class="px-3 py-2 border border-acid-green text-acid-green bg-acid-green/10">03_BLOG</a>
+          <a href="contact.html" class="px-3 py-2 border border-acid-green/40 text-acid-green/60 hover:border-acid-green hover:text-acid-green">04_CONTACT</a>
+        </div>
+        <div class="flex items-center gap-3">
+          <button onclick="openBookingModal()" class="hidden sm:inline-block px-4 py-2 bg-acid-green text-acid-black text-xs font-bold tracking-widest hard-shadow-purple hard-hover">領取登機證</button>
+          <button onclick="toggleMobileMenu()" class="md:hidden text-acid-green p-2 text-lg"><i class="fa-solid fa-bars" id="mobile-menu-icon"></i></button>
+        </div>
+      </div>
+      <div id="mobile-menu" class="hidden md:hidden py-3 border-t border-acid-green/30 flex flex-col gap-1 text-xs tracking-widest">
+        <a href="index.html" class="px-3 py-2 border border-acid-green/30 text-acid-green/60">01_HOME</a>
+        <a href="services.html" class="px-3 py-2 border border-acid-green/30 text-acid-green/60">02_SERVICES</a>
+        <a href="blog.html" class="px-3 py-2 border border-acid-green text-acid-green">03_BLOG</a>
+        <a href="contact.html" class="px-3 py-2 border border-acid-green/30 text-acid-green/60">04_CONTACT</a>
+        <button onclick="openBookingModal(); toggleMobileMenu()" class="mt-2 px-3 py-2 bg-acid-green text-acid-black font-bold tracking-widest">領取登機證</button>
+      </div>
+    </div>
+  </nav><nav class="trail" aria-label="麵包屑"><a href="index.html">首頁</a><span aria-current="page">塔台日誌</span></nav>
+
+  <main class="flex-grow">
+
+    <!-- PAGE HERO -->
+    <section class="border-b-2 border-acid-green relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: repeating-linear-gradient(90deg, #ff6ec7 0px, #ff6ec7 1px, transparent 1px, transparent 40px);"></div>
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+        <p class="text-xs text-acid-pink tracking-[0.4em] mb-3">// CHANNEL 03 // TOWER LOG</p>
+        <h1 class="text-4xl sm:text-6xl font-bold tracking-tighter uppercase text-acid-green leading-none">塔台日誌</h1>
+        <p class="text-sm text-acid-green/50 tracking-wider mt-3 max-w-lg">霓虹城市指南、賽博飛行技巧、來自網格邊緣的訊號。</p>
+      </div>
+    </section>
+<div class="tower-edition">
+ <a class="log-lead" href="cyber-roaming.html">
+  <div class="log-cover"><img src="assets/img/photo-1545987796-200677ee1011.avif" alt=""></div>
+  <div class="log-lead-text"><small>頭版專題　/　2077.11.05</small><h2>解鎖你的賽博漫遊魂</h2>
+  <p>第一次飛越霓灣，從看懂塔台廣播、挑一個靠窗位，到在陌生街區度過第一晚。</p><span>閱讀全文 ↗</span></div>
+ </a>
+ <section class="log-archive" id="logs" aria-labelledby="logs-title">
+  <div class="log-archive-head"><h2 id="logs-title">塔台發報紀錄</h2>
+   <div class="log-controls" hidden><button type="button" data-move="-1" aria-label="上一則" aria-controls="log-strip">←</button><button type="button" data-move="1" aria-label="下一則" aria-controls="log-strip">→</button></div>
+  </div>
+  <div class="log-strip" id="log-strip" tabindex="0" aria-label="左右翻閱塔台日誌"><a class="log-card" href="zero-ferry.html"><img src="assets/img/landmarks/port-thumb.jpg" alt="半淹沒的死頻港與高架棧道" loading="lazy"><div><small>港區訪談　/　11-06</small><h3>死頻港的第零班船</h3><p>舊港封閉二十多年，一段離港廣播卻叫乘客走到昨天才修好的北側棧道。塔台日誌訪問了當晚值班的港工。</p></div></a><a class="log-card" href="behind-the-weather.html"><img src="assets/img/acid-delay.jpg" alt="透過雨窗看見停在霓灣停機坪的飛行器" loading="lazy"><div><small>塔台值班　/　11-03</small><h3>酸雨升到 04 級，航班去哪了？</h3><p>從塔台接到觀測站的第一筆回報，到地勤在室內交接旅客，跟一次霓灣封航流程。</p></div></a><a class="log-card" href="underground-postcard.html"><img src="assets/img/offline-postcard.jpg" alt="地下機房的桌燈照亮一張明信片" loading="lazy"><div><small>旅客來信　/　10-31</small><h3>地下雲端的離線明信片</h3><p>一名旅客帶著空白明信片下到機房城，想寄給一個只記得去年冬天的人。</p></div></a><a class="log-card" href="last-window-seat.html"><img src="assets/img/anonymous-request.jpg" alt="地下播音室的老式麥克風和混音台" loading="lazy"><div><small>深夜廣播　/　10-28</small><h3>88.8 深夜廣播：沒有署名的點歌</h3><p>凌晨 00:17，霓灣地下電台收到一段沒有署名的錄音。沒有歌名，只有兩小節旋律和一聲「你還在聽嗎？」</p></div></a><a class="log-card" href="night-guide.html"><img src="assets/img/masayuki-koyama-shota11-sharp-00000.jpg" alt="" loading="lazy"><div><small>飛行技巧　/　10-24</small><h3>霓虹不夜城生存指南 // 10 個快速通關法</h3><p>學會避開人潮、通過生物辨識閘門，並在酸雨來臨前登機。</p></div></a><a class="log-card" href="circuit-guide.html"><img src="assets/img/t-v-neo-city-day.jpg" alt="" loading="lazy"><div><small>目的地　/　10-18</small><h3>酸雨電路區 // 你必須造訪的 5 個隱藏節點</h3><p>深入九龍寨城的霓虹巷弄、地下資料市集與雲端酒吧。</p></div></a></div>
+ </section>
+</div>
+    <section id="map"><small>ACID RADIO　/　REGIONAL AIRSPACE　　88.8 MHz</small>
+<h2>霓灣封鎖區 <em>NEON BAY</em></h2>
+<p>酸雨迫使跨海橋封閉，山區隧道也已封閉。河口塔台每天只在防護罩開啟時放行。班表時間包含候飛、繞行與轉運。</p>
+<div class="key"><b>━　開放航線 ↗</b><b>┄　觀測連線</b><b>···　異常訊號</b></div>
+<div id="map-preview" class="map-preview" aria-hidden="true" hidden><div class="map-preview-photo"></div><div class="map-preview-copy"><small></small><strong></strong><p></p></div></div><div class="viewport" tabindex="0" aria-label="霓灣區域航圖，可左右滑動"><div class="atlas">
+<svg class="routes" viewBox="0 0 1729 910" aria-hidden="true"><g class="flight-link" stroke="#39ff14" color="#39ff14"><path d="M846 540Q1170 485 1335 218" stroke="#050505" stroke-width="10"/><path d="M846 540Q1170 485 1335 218" stroke-width="4" stroke-dasharray="16 7"/><path d="M1335 218L1505 105"/><circle cx="1335" cy="218" r="13" fill="black"/><circle cx="1335" cy="218" r="5" fill="#39ff14"/></g><g class="flight-link" stroke="#39ff14" color="#39ff14"><path d="M846 540Q1150 372 1425 522" stroke="#050505" stroke-width="10"/><path d="M846 540Q1150 372 1425 522" stroke-width="4" stroke-dasharray="16 7"/><path d="M1425 522L1540 720"/><circle cx="1425" cy="522" r="13" fill="black"/><circle cx="1425" cy="522" r="5" fill="#39ff14"/></g><g class="flight-link" stroke="#39ff14" color="#39ff14"><path d="M846 540Q640 348 430 510" stroke="#050505" stroke-width="10"/><path d="M846 540Q640 348 430 510" stroke-width="4" stroke-dasharray="16 7"/><path d="M430 510L250 410"/><circle cx="430" cy="510" r="13" fill="black"/><circle cx="430" cy="510" r="5" fill="#39ff14"/></g><g class="survey-link" stroke="#65efff" color="#65efff"><path class="region-connection" d="M846 540Q762 396 743 210"/><path d="M743 210L572 133"/><circle cx="743" cy="210" r="13" fill="black"/><circle cx="743" cy="210" r="5" fill="#65efff"/></g><g class="survey-link" stroke="#65efff" color="#65efff"><path class="region-connection" d="M846 540Q965 672 1150 749"/><path d="M1150 749L1350 826"/><circle cx="1150" cy="749" r="13" fill="black"/><circle cx="1150" cy="749" r="5" fill="#65efff"/></g><g class="survey-link" stroke="#65efff" color="#65efff"><path class="region-connection" d="M846 540Q1067 425 1100 225"/><path d="M1100 225L978 107"/><circle cx="1100" cy="225" r="13" fill="black"/><circle cx="1100" cy="225" r="5" fill="#65efff"/></g><g class="survey-link" stroke="#65efff" color="#65efff"><path class="region-connection" d="M846 540Q832 456 780 365"/><path d="M780 365L925 301"/><circle cx="780" cy="365" r="13" fill="black"/><circle cx="780" cy="365" r="5" fill="#65efff"/></g><g class="survey-link" stroke="#65efff" color="#65efff"><path class="region-connection" d="M846 540Q533 622 174 735"/><path d="M174 735L288 820"/><circle cx="174" cy="735" r="13" fill="black"/><circle cx="174" cy="735" r="5" fill="#65efff"/></g><g class="survey-link" stroke="#65efff" color="#65efff"><path class="region-connection" d="M846 540Q749 660 580 695"/><path d="M580 695L482 625"/><circle cx="580" cy="695" r="13" fill="black"/><circle cx="580" cy="695" r="5" fill="#65efff"/></g><g class="anomaly-link" stroke="#ff6ec7" color="#ff6ec7"><path class="region-connection" d="M846 540Q507 453 165 240"/><path d="M165 240L159 99"/><circle cx="165" cy="240" r="13" fill="black"/><circle cx="165" cy="240" r="5" fill="#ff6ec7"/></g><g class="anomaly-link" stroke="#ff6ec7" color="#ff6ec7"><path class="region-connection" d="M846 540Q1300 532 1555 352"/><path d="M1555 352L1402 362"/><circle cx="1555" cy="352" r="13" fill="black"/><circle cx="1555" cy="352" r="5" fill="#ff6ec7"/></g><path d="M846 540V640" stroke="white" stroke-width="3"/><circle cx="846" cy="540" r="14" fill="white" stroke="#ff279d" stroke-width="6"/></svg><canvas class="dust" aria-hidden="true"></canvas><div class="tower"><span>河口塔台　//　TWR</span><strong>88.8 <sub>MHz</sub></strong></div><a href="tokyo.html" style="left:87.04453441295547%;top:11.538461538461538%;--c:#39ff14" data-name="霓虹不夜城" data-code="SW 001" data-desc="北岸的霓虹招牌代替了路燈。航班須等沿岸防護罩短暫開啟。"><i>01</i>霓虹不夜城 ↗</a><a href="kowloon.html" style="left:89.06882591093118%;top:79.12087912087912%;--c:#39ff14" data-name="酸雨電路區" data-code="SW 002" data-desc="外島跨海橋已封閉，客機沿浮標航道繞開港區的腐蝕雨帶。"><i>02</i>酸雨電路區 ↗</a><a href="haven.html" style="left:14.459224985540775%;top:45.05494505494506%;--c:#39ff14" data-name="數據庇護所" data-code="SW 003" data-desc="山區隧道封閉。抵達山腳轉運站後，換乘升降梯進入地下雲端。"><i>03</i>數據庇護所 ↗</a><a href="region-solar.html" data-point="solar" data-preview="landmarks/solar-thumb.jpg" style="left:33.0827067669173%;top:14.615384615384617%;--c:#65efff" data-name="日照上城" data-code="SOLAR HEIGHTS" data-desc="雲頂住宅區的居民，按窗戶能照進幾分鐘陽光支付租金。"><i>04</i>日照上城</a><a href="region-port.html" data-point="port" data-preview="landmarks/port-thumb.jpg" style="left:78.07981492192019%;top:90.76923076923077%;--c:#65efff" data-name="死頻港" data-code="DEAD CHANNEL" data-desc="第零班船的訊號已收到。死頻港下層仍封閉，請留在上層。"><i>05</i>死頻港</a><a href="region-eden.html" data-point="eden" data-preview="landmarks/eden-thumb.jpg" style="left:56.56448814343551%;top:11.758241758241759%;--c:#65efff" data-name="塑膠伊甸園" data-code="PLASTIC EDEN" data-desc="園內每一棵樹都有出廠編號，只有上個月冒出的野草沒有。"><i>06</i>塑膠伊甸園</a><a href="region-sleep.html" data-point="sleep" data-preview="landmarks/sleep-thumb.jpg" style="left:53.49913244650087%;top:33.07692307692308%;--c:#65efff" data-name="沉睡特區" data-code="SLEEP DISTRICT" data-desc="居民在共享夢境中輪班，旅客抵達前得先約好醒來的時刻。"><i>07</i>沉睡特區</a><a href="region-red.html" data-point="red" data-preview="landmarks/red-thumb.jpg" style="left:16.657027183342972%;top:90.10989010989012%;--c:#65efff" data-name="紅線荒原" data-code="REDLINE" data-desc="改裝車隊沿著廢棄公路追逐乾季，酸雨一來就撤往高地。"><i>08</i>紅線荒原</a><a href="region-memory.html" data-point="memory" data-preview="landmarks/memory-thumb.jpg" style="left:27.877385772122615%;top:68.68131868131869%;--c:#65efff" data-name="記憶旅館" data-code="MEMORY MOTEL" data-desc="這裡的房號是一串日期。入住時，你能重新回到自己的一天。"><i>09</i>記憶旅館</a><a href="region-zero.html" data-point="zero" data-preview="landmarks/zero-thumb.jpg" style="left:9.196067090803933%;top:10.87912087912088%;--c:#ff6ec7" data-name="賽博城" data-code="SECTOR-00" data-desc="座標不明。塔台收到的最後一段報時來自 2026 年。"><i>10</i>賽博城</a><a href="region-static.html" data-point="static" data-preview="landmarks/static-thumb.jpg" style="left:81.08733371891267%;top:39.78021978021978%;--c:#ff6ec7" data-name="亂流區" data-code="SIGNAL LOST" data-desc="導航訊號正在重播。塔台暫停核發這段空域的登機證。"><i>11</i>亂流區</a></div></div>
+<div id="sat-info" role="status">河口塔台　//　點選綠色航點閱讀城市指南，青藍或粉色地標可開啟地區檔案。</div>
+<section id="regions" aria-labelledby="region-heading"><h3 id="region-heading">霓灣地區檔案</h3><div class="atlas-menu"><a href="tokyo.html" style="--c:#39ff14" data-name="霓虹不夜城" data-code="SW 001" data-desc="北岸的霓虹招牌代替了路燈。航班須等沿岸防護罩短暫開啟。"><i>01</i>霓虹不夜城 ↗</a><a href="kowloon.html" style="--c:#39ff14" data-name="酸雨電路區" data-code="SW 002" data-desc="外島跨海橋已封閉，客機沿浮標航道繞開港區的腐蝕雨帶。"><i>02</i>酸雨電路區 ↗</a><a href="haven.html" style="--c:#39ff14" data-name="數據庇護所" data-code="SW 003" data-desc="山區隧道封閉。抵達山腳轉運站後，換乘升降梯進入地下雲端。"><i>03</i>數據庇護所 ↗</a><a href="region-solar.html" data-code="SOLAR HEIGHTS" style="--c:#65efff"><i>04</i><span>日照上城 ↗<small>觀測區</small></span></a><a href="region-port.html" data-code="DEAD CHANNEL" style="--c:#65efff"><i>05</i><span>死頻港 ↗<small>潮汐觀測區</small></span></a><a href="region-eden.html" data-code="PLASTIC EDEN" style="--c:#65efff"><i>06</i><span>塑膠伊甸園 ↗<small>觀測區</small></span></a><a href="region-sleep.html" data-code="SLEEP DISTRICT" style="--c:#65efff"><i>07</i><span>沉睡特區 ↗<small>觀測區</small></span></a><a href="region-red.html" data-code="REDLINE" style="--c:#65efff"><i>08</i><span>紅線荒原 ↗<small>季節性觀測區</small></span></a><a href="region-memory.html" data-code="MEMORY MOTEL" style="--c:#65efff"><i>09</i><span>記憶旅館 ↗<small>觀測區</small></span></a><a href="region-zero.html" data-code="SECTOR-00" style="--c:#ff6ec7"><i>10</i><span>賽博城 ↗<small>未確認訊號</small></span></a><a href="region-static.html" data-code="SIGNAL LOST" style="--c:#ff6ec7"><i>11</i><span>亂流區 ↗<small>航道暫停</small></span></a></div></section></section>
+<script src="assets/js/atlas.js"></script>
+
+    
+    <!-- 塔台狀態 -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      <div class="border-2 border-acid-purple p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <p class="text-xs text-acid-purple tracking-[0.3em] mb-1">// TOWER STATUS</p>
+          <p class="text-sm text-acid-green/60 tracking-wider">塔台時間 <span id="tower-clock" class="text-acid-yellow">--:--:--</span> // 今日已核發 <span class="text-acid-pink">47</span> 張登機證</p>
+        </div>
+        <div class="flex gap-2">
+          <span class="w-2 h-2 bg-acid-green animate-pulse"></span>
+          <span class="w-2 h-2 bg-acid-green animate-pulse" style="animation-delay:0.2s"></span>
+          <span class="w-2 h-2 bg-acid-green animate-pulse" style="animation-delay:0.4s"></span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER（同 index） -->
+  <footer class="border-t-2 border-acid-green bg-acid-black text-acid-green/40 text-[10px] tracking-wider pt-12 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8 pb-10">
+      <div class="space-y-3">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 bg-acid-green text-acid-black flex items-center justify-center text-xs font-bold">S</span>
+          <span class="text-sm font-bold text-acid-green tracking-[0.2em]">SKYWINGS</span>
+        </div>
+        <p class="leading-relaxed text-acid-green/30">雲端旅行社酸性廣播站。航班、登機證、塔台廣播。目的地未知，沿途有酸雨。</p>
+        <div class="flex gap-3 text-acid-green/40 text-sm">
+          <a href="#" class="hover:text-acid-pink"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#" class="hover:text-acid-pink"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="hover:text-acid-pink"><i class="fa-brands fa-github"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="text-acid-yellow font-bold text-xs mb-3 tracking-[0.2em]">頻道</h4>
+        <ul class="space-y-1.5">
+          <li><a href="index.html" class="hover:text-acid-green">01_HOME</a></li>
+          <li><a href="services.html" class="hover:text-acid-green">02_SERVICES</a></li>
+          <li><a href="blog.html" class="hover:text-acid-green">03_BLOG</a></li>
+          <li><a href="contact.html" class="hover:text-acid-green">04_CONTACT</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-acid-yellow font-bold text-xs mb-3 tracking-[0.2em]">訊號</h4>
+        <ul class="space-y-1.5">
+          <li><a href="#" class="hover:text-acid-green">酸雨預報</a></li>
+          <li><a href="#" class="hover:text-acid-green">登機證查驗</a></li>
+          <li><a href="#" class="hover:text-acid-green">塔台 FAQ</a></li>
+          <li><a href="#" class="hover:text-acid-green">隱私頻道</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-acid-yellow font-bold text-xs mb-3 tracking-[0.2em]">訂閱塔台廣播</h4>
+        <p class="mb-3 text-acid-green/30">不錯過任何起飛。</p>
+        <form onsubmit="handleNewsletter(event)" class="flex gap-2">
+          <input type="email" placeholder="YOUR@EMAIL" required class="bg-transparent border border-acid-green/40 text-acid-green px-2 py-1.5 w-full text-[10px] focus:outline-none focus:border-acid-pink placeholder:text-acid-green/20">
+          <button class="bg-acid-green text-acid-black font-bold px-3 text-[10px] tracking-widest">JOIN</button>
+        </form>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-acid-green/20 pt-5 text-center text-acid-green/20">
+      &copy; 2026 SKYWINGS ACID RADIO // 訊號發射中 // 所有頻道保留
+    </div>
+  </footer>
+
+  <!-- BOOKING MODAL（同 index） -->
+  <dialog id="booking-modal" aria-labelledby="booking-title"></dialog><div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2"></div>
+  <script src="assets/js/trip.js"></script>
+  <script src="assets/js/main.js"></script>
+<script src="assets/js/journal.js"></script></body>
+</html>
+
+
+
+
+
+
+
+

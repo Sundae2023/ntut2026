@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap');
+
+body {
+  background: #0a0a0a;
+  cursor: crosshair;
+}
+
+/* 掃描線疊加 */
+.scanlines::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(57, 255, 20, 0.03) 2px,
+    rgba(57, 255, 20, 0.03) 4px
+  );
+}
+
+/* 硬邊陰影 */
+.hard-shadow-green { box-shadow: 4px 4px 0px #39ff14; }
+.hard-shadow-pink { box-shadow: 4px 4px 0px #ff6ec7; }
+.hard-shadow-purple { box-shadow: 4px 4px 0px #a020f0; }
+.hard-shadow-yellow { box-shadow: 4px 4px 0px #e6ff00; }
+
+.hard-hover {
+  transition: transform 0.075s linear, box-shadow 0.075s linear;
+}
+.hard-hover:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px currentColor;
+}
+
+/* Glitch 文字抖動 */
+@keyframes glitch {
+  0%, 100% { transform: translate(0); }
+  20% { transform: translate(-2px, 1px); }
+  40% { transform: translate(2px, -1px); }
+  60% { transform: translate(-1px, -1px); }
+  80% { transform: translate(1px, 1px); }
+}
+.glitch-hover:hover {
+  animation: glitch 0.15s linear infinite;
+}
+
+/* 跑馬燈 */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 18s linear infinite;
+  white-space: nowrap;
+}
+
+/* cyberpunk 圖片色調：提高對比、偏紫粉、加掃描紋理 */
+.cyber-img {
+  filter: contrast(1.3) saturate(1.6) hue-rotate(-10deg) brightness(0.8);
+  position: relative;
+}
+.cyber-img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(160, 32, 240, 0.25), rgba(255, 110, 199, 0.15));
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+/* 圖片 hover 時的 glitch 位移 */
+.img-glitch-wrap {
+  position: relative;
+  overflow: hidden;
+}
+.img-glitch-wrap img {
+  transition: transform 0.075s linear;
+}
+.img-glitch-wrap:hover img {
+  transform: translate(-2px, 1px) scale(1.02);
+}
+
+/* 隱藏滾動條 */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }#booking-modal{color-scheme:dark;background:#0a0a0a;color:#39ff14;border:2px solid;width:min(430px,90vw);margin:auto;max-height:90dvh;padding:24px;box-shadow:6px 6px #ff6ec7;font:15px monospace}
+#booking-modal::backdrop{background:#050505e8}
+#booking-modal small{color:#ff6ec7;letter-spacing:2px}
+#booking-modal h2{font:bold 25px sans-serif;color:#e6ff00;margin:6px 0 18px}
+#booking-modal label{display:block;margin-top:12px;color:#b1e4aa}
+#booking-modal :is(input,select,button[type=submit]){display:block;width:100%;height:48px;background:#101710;color:#39ff14;font-size:16px;border:1px solid #52804c;padding:0 12px;margin-top:5px;cursor:pointer;border-radius:0;position:relative}
+#booking-modal input[type=email]{cursor:text}
+#booking-modal input[type=date]::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#booking-modal label:has([type=date]){position:relative}
+#booking-modal label:has([type=date])::after{content:'▾';position:absolute;right:10px;bottom:14px;pointer-events:none}
+#booking-modal :focus-visible{outline:2px solid #ff6ec7}
+#booking-modal button[type=submit]{background:#39ff14;color:black;font-weight:bold;box-shadow:4px 4px #a020f0}
+#booking-modal p{font-size:13px;color:#ccc;margin:12px 0}
+#dismiss{position:absolute;top:5px;right:5px;font-size:26px;width:44px;height:44px}
+#destination-name{font-size:clamp(17px,4.6vw,24px);white-space:nowrap;line-height:1.6}
+#destination-desc{color:#ade7a3}
+#take-route{margin-top:12px;font-size:14px;color:#39ff14;border-bottom:1px solid}
+#take-route:hover{color:#ff6ec7}
+#tune{min-width:172px}
+#tune:disabled{cursor:progress}
+.guide-link:after{content:'';position:absolute;inset:0;z-index:2}
+.guide-link span{font:12px monospace;color:#ff6ec7;margin-left:6px}
+.guide-link:hover span{text-decoration:underline}
+.guide-link:focus-visible:after{outline:3px solid #ff6ec7}
+.group:has(.guide-link) button{position:relative;z-index:3}
+.guides{width:min(1100px,91%);margin:36px auto 75px}
+.guides article,#city-list{scroll-margin-top:90px}
+#city-list,.guide-end{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px;color:#39ff14}
+#city-list{justify-content:flex-start;gap:24px}
+.guides a:hover{color:#ff6ec7}
+.guides article{margin-top:36px;border:1px solid #39ff1466;background:#0b0b0e}
+.sky{position:relative;isolation:isolate;padding:clamp(18px,4vw,44px);height:clamp(235px,30vw,350px);display:flex;align-items:end;border-bottom:2px solid var(--ink)}
+.sky img,.sky:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.sky:after{content:'';background:linear-gradient(0deg,#060608fa,transparent 95%),linear-gradient(90deg,#06060877,transparent);z-index:-1}
+.guides small,.guides h4{color:var(--ink);font:bold 13px monospace;letter-spacing:1px}
+.sky h2{font-size:clamp(36px,5vw,60px);line-height:1.3;margin:8px 0;color:#e6ff00;font-weight:900;text-shadow:3px 3px #a020f0}
+.sky b{font: bold 14px monospace;color:white}
+.story{display:grid;grid-template-columns:1.85fr 1fr;padding:clamp(18px,4vw,44px);gap:4vw;color:#ddd}
+.story h3{font:bold clamp(21px,3vw,28px)/1.5 sans-serif;color:white}
+.story p{line-height:1.9;margin-top:8px;font-size:16px}
+.story h4{margin-top:26px;border-top:1px dashed #555;padding-top:22px}
+.story h5{color:#fff;font:bold 17px/1.6 sans-serif;margin-top:18px}
+.story aside{align-self:start;border-left:2px solid var(--ink);padding:18px;background:#151517}
+.story strong{display:block;font-size:20px;color:var(--ink);margin-top:6px}
+.story button{width:100%;padding:13px 4px;background:#39ff14;color:black;font-weight:bold;box-shadow:4px 4px #a020f0;margin:20px 0}
+.story summary{cursor:pointer;font-size:14px;color:#ff6ec7;padding:8px 0}
+.guide-end{border-top:1px solid #39ff1444;padding:16px}
+@media(max-width:760px){.story{grid-template-columns:1fr;gap:24px}#city-list{gap:10px;font-size:13px}.guide-end{font-size:13px}.guides article{scroll-margin-top:82px}}

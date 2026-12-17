@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="舊港封閉二十多年，一段離港廣播卻叫乘客走到昨天才修好的北側棧道。塔台日誌訪問了當晚值班的港工。">
+  <title>死頻港的第零班船 // SKYWINGS</title>
+  <link rel="stylesheet" href="assets/css/base.css">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/navigation.css"><link rel="stylesheet" href="assets/css/regions.css"><link rel="stylesheet" href="assets/css/port-event.css"></head>
+<body class="bg-acid-black text-acid-green font-mono antialiased scanlines selection:bg-acid-pink selection:text-acid-black">
+
+  <!-- NAVBAR（同 index，BLOG 為 active） -->
+  <nav class="border-b-2 border-acid-green bg-acid-black sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <span class="w-8 h-8 bg-acid-green text-acid-black flex items-center justify-center text-sm font-bold">S</span>
+          <span class="text-lg font-bold tracking-[0.3em] uppercase glitch-hover">SKYWINGS</span>
+          <span class="text-[10px] text-acid-pink tracking-widest hidden sm:inline">// ACID RADIO</span>
+        </a>
+        <div class="hidden md:flex items-center gap-1 text-xs tracking-widest">
+          <a href="index.html" class="px-3 py-2 border border-acid-green/40 text-acid-green/60 hover:border-acid-green hover:text-acid-green">01_HOME</a>
+          <a href="services.html" class="px-3 py-2 border border-acid-green/40 text-acid-green/60 hover:border-acid-green hover:text-acid-green">02_SERVICES</a>
+          <a href="blog.html" class="px-3 py-2 border border-acid-green text-acid-green bg-acid-green/10">03_BLOG</a>
+          <a href="contact.html" class="px-3 py-2 border border-acid-green/40 text-acid-green/60 hover:border-acid-green hover:text-acid-green">04_CONTACT</a>
+        </div>
+        <div class="flex items-center gap-3">
+          <button onclick="openBookingModal()" class="hidden sm:inline-block px-4 py-2 bg-acid-green text-acid-black text-xs font-bold tracking-widest hard-shadow-purple hard-hover">領取登機證</button>
+          <button onclick="toggleMobileMenu()" class="md:hidden text-acid-green p-2 text-lg"><i class="fa-solid fa-bars" id="mobile-menu-icon"></i></button>
+        </div>
+      </div>
+      <div id="mobile-menu" class="hidden md:hidden py-3 border-t border-acid-green/30 flex flex-col gap-1 text-xs tracking-widest">
+        <a href="index.html" class="px-3 py-2 border border-acid-green/30 text-acid-green/60">01_HOME</a>
+        <a href="services.html" class="px-3 py-2 border border-acid-green/30 text-acid-green/60">02_SERVICES</a>
+        <a href="blog.html" class="px-3 py-2 border border-acid-green text-acid-green">03_BLOG</a>
+        <a href="contact.html" class="px-3 py-2 border border-acid-green/30 text-acid-green/60">04_CONTACT</a>
+        <button onclick="openBookingModal(); toggleMobileMenu()" class="mt-2 px-3 py-2 bg-acid-green text-acid-black font-bold tracking-widest">領取登機證</button>
+      </div>
+    </div>
+  </nav><nav class="trail" aria-label="麵包屑"><a href="index.html">首頁</a><a href="blog.html">塔台日誌</a><span aria-current="page">死頻港的第零班船</span></nav>
+
+  <main class="flex-grow">
+
+    <section class="guides">
+ <a class="backmap" href="blog.html#logs">← 回到塔台日誌</a>
+ <article class="region-brief" style="--ink:#ff6ec7">
+  <header><small>港區訪談　/　2077.11.06</small><h1>死頻港的第零班船</h1><p>舊港封閉二十多年，一段離港廣播卻叫乘客走到昨天才修好的北側棧道。塔台日誌訪問了當晚值班的港工。</p></header>
+  <figure class="region-photo"><img src="assets/img/landmarks/port.jpg" width="1600" height="900" alt="夜間的死頻港，半淹沒的倉庫上方架著棧道"></figure>
+  <div class="journal">
+   <p>採訪時潮水已經回來。夜班港工阿澤把椅子往外挪，讓我從欄杆往下看。舊候船室只露出半扇窗，喇叭藏在窗框上方，霓虹反光每隔幾秒就掃過一次。</p>
+   <h2>你怎麼知道它報了新的登船口？</h2>
+   <p>「因為那段北側棧道是我昨天修的。原來的地方只剩兩根柱子，新的橋板還貼著驗收膠帶。喇叭以前只叫大家往前走，那晚第一次提到北側。」</p>
+   <h2>第零班船真的來過嗎？</h2>
+   <p>「我沒看見船。可是有個住在岸上的老船員聽完廣播就回家拿外套。他告訴我，離港通知的第一遍是給船員聽的，第二遍才是給乘客。以前他每次聽到第二遍，就知道自己要遲到了。」</p>
+   <h2>你去看過喇叭的線路嗎？</h2>
+   <p>阿澤從工作袋裡拿出一個油布包，掀開是一段剪過的電纜。「過去的線路就在這裡。上個雨季是我從配電箱拆下來的。昨晚廣播結束後，我把線帶到樓上，怕天亮以後自己又以為記錯了。」</p>
+   <p>離開前，他指著北側棧道，提醒我別往水邊走。此時潮水還沒退，沒有離港通知。</p>
+  </div>
+  <div class="guide-end"><a href="region-port.html#signal-log">← 查看三筆觀測回報</a><a href="blog.html#logs">回到塔台日誌 →</a></div>
+ </article>
+</section><!-- 塔台狀態 -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      <div class="border-2 border-acid-purple p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <p class="text-xs text-acid-purple tracking-[0.3em] mb-1">// TOWER STATUS</p>
+          <p class="text-sm text-acid-green/60 tracking-wider">塔台時間 <span id="tower-clock" class="text-acid-yellow">--:--:--</span> // 今日已核發 <span class="text-acid-pink">47</span> 張登機證</p>
+        </div>
+        <div class="flex gap-2">
+          <span class="w-2 h-2 bg-acid-green animate-pulse"></span>
+          <span class="w-2 h-2 bg-acid-green animate-pulse" style="animation-delay:0.2s"></span>
+          <span class="w-2 h-2 bg-acid-green animate-pulse" style="animation-delay:0.4s"></span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER（同 index） -->
+  <footer class="border-t-2 border-acid-green bg-acid-black text-acid-green/40 text-[10px] tracking-wider pt-12 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8 pb-10">
+      <div class="space-y-3">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 bg-acid-green text-acid-black flex items-center justify-center text-xs font-bold">S</span>
+          <span class="text-sm font-bold text-acid-green tracking-[0.2em]">SKYWINGS</span>
+        </div>
+        <p class="leading-relaxed text-acid-green/30">雲端旅行社酸性廣播站。航班、登機證、塔台廣播。目的地未知，沿途有酸雨。</p>
+        <div class="flex gap-3 text-acid-green/40 text-sm">
+          <a href="#" class="hover:text-acid-pink"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#" class="hover:text-acid-pink"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="hover:text-acid-pink"><i class="fa-brands fa-github"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="text-acid-yellow font-bold text-xs mb-3 tracking-[0.2em]">頻道</h4>
+        <ul class="space-y-1.5">
+          <li><a href="index.html" class="hover:text-acid-green">01_HOME</a></li>
+          <li><a href="services.html" class="hover:text-acid-green">02_SERVICES</a></li>
+          <li><a href="blog.html" class="hover:text-acid-green">03_BLOG</a></li>
+          <li><a href="contact.html" class="hover:text-acid-green">04_CONTACT</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-acid-yellow font-bold text-xs mb-3 tracking-[0.2em]">訊號</h4>
+        <ul class="space-y-1.5">
+          <li><a href="#" class="hover:text-acid-green">酸雨預報</a></li>
+          <li><a href="#" class="hover:text-acid-green">登機證查驗</a></li>
+          <li><a href="#" class="hover:text-acid-green">塔台 FAQ</a></li>
+          <li><a href="#" class="hover:text-acid-green">隱私頻道</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-acid-yellow font-bold text-xs mb-3 tracking-[0.2em]">訂閱塔台廣播</h4>
+        <p class="mb-3 text-acid-green/30">不錯過任何起飛。</p>
+        <form onsubmit="handleNewsletter(event)" class="flex gap-2">
+          <input type="email" placeholder="YOUR@EMAIL" required class="bg-transparent border border-acid-green/40 text-acid-green px-2 py-1.5 w-full text-[10px] focus:outline-none focus:border-acid-pink placeholder:text-acid-green/20">
+          <button class="bg-acid-green text-acid-black font-bold px-3 text-[10px] tracking-widest">JOIN</button>
+        </form>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-acid-green/20 pt-5 text-center text-acid-green/20">
+      &copy; 2026 SKYWINGS ACID RADIO // 訊號發射中 // 所有頻道保留
+    </div>
+  </footer>
+
+  <!-- BOOKING MODAL（同 index） -->
+  <dialog id="booking-modal" aria-labelledby="booking-title"></dialog><div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2"></div>
+  <script src="assets/js/trip.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
+
+
+

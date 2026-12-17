@@ -1,0 +1,26 @@
+#map #regions{width:auto;margin:20px 0 0}
+#map #regions h3{font:bold 17px monospace;color:#d4f9d2}
+#map .atlas-menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#map .atlas-menu>a{grid-column:auto;min-width:0;min-height:44px;padding:7px 6px;white-space:normal}
+#map .atlas-menu>a span{display:grid;gap:2px}
+#map .atlas-menu>a small{font:11px monospace;letter-spacing:0;color:inherit;opacity:.8}
+#map .atlas-menu>a i{flex:none}
+@media(max-width:680px){#map .atlas-menu{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.map-preview{position:fixed;z-index:90;pointer-events:none;width:min(224px,calc(100vw - 32px));color:#edf8f4;background:#07101d;border:1px solid var(--preview-color,#65efff);box-shadow:4px 5px 12px #020610ba}
+.map-preview[hidden]{display:none}
+.map-preview-photo{height:65px;background-color:#061223;background-size:cover;border-bottom:1px solid var(--preview-color,#65efff)}
+.map-preview-photo.map-crop{background-size:340% auto}
+.map-preview-copy{padding:7px 9px 8px}
+#map .map-preview-copy small{font:10px monospace;color:var(--preview-color,#65efff);letter-spacing:1px}
+.map-preview-copy strong{display:block;font:bold 14px/1.35 sans-serif;margin:2px 0 3px}
+#map .map-preview-copy p{margin:0;font:12px/1.45 sans-serif;color:#c7dee4}
+/* Connection styles distinguish air service from tower monitoring. */
+.routes .region-connection{stroke-width:1.7;opacity:.8;stroke-dasharray:8 6}
+.routes .anomaly-link .region-connection{stroke-dasharray:2 7;stroke-linecap:round}
+.routes .lit .region-connection{stroke-width:3;opacity:1}
+#map .atlas-menu>a{
+ color:var(--c);border-color:color-mix(in srgb,var(--c) 63%,#06111d);
+ background:color-mix(in srgb,var(--c) 15%,#06111d)
+}
+#map .atlas-menu>a:is(.lit,:hover,:focus-visible){background:var(--c);color:#040b08;border-color:var(--c)}
+

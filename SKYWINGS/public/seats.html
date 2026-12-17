@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>選擇座位 // SKYWINGS</title><link rel="stylesheet" href="assets/css/styles.css">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#39ff14;font:15px 'Space Mono',monospace;background-image:linear-gradient(#39ff1409 1px,transparent 1px),linear-gradient(90deg,#39ff1409 1px,transparent 1px);background-size:32px 32px}
+main{width:min(94%,820px);margin:4vh auto}header,.legend{display:flex;justify-content:space-between;align-items:center;gap:6px}
+header{border-bottom:1px solid;padding-bottom:16px;font-weight:bold}em,small{color:#ff6ec7;font-style:normal}h1{color:white;margin:22px 0 6px}h2{color:#e6ff00;margin:10px 0}article{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;margin-top:22px}
+section,aside{background:#0a0a0a;border:1px solid #39ff1480;padding:20px}aside{align-self:start;box-shadow:5px 5px #a020f0}
+.legend{font-size:13px;margin-bottom:14px}.legend span:last-child{color:#aaa}
+#map{display:grid;grid-template-columns:repeat(3,1fr) 22px repeat(3,1fr);gap:8px;text-align:center;align-items:center}
+button,a{cursor:pointer;color:inherit;font:inherit}button{background:#0f2011;border:1px solid;padding:0;height:42px;font-weight:bold}
+#map button{border-radius:6px 6px 1px 1px;border-bottom-width:4px}
+#map button:disabled{background:#1c1c1c;color:#888;border-color:#393939;cursor:default}
+#map button[aria-pressed=true]{background:#ff6ec7;color:black;border-color:#ff6ec7}
+button:focus-visible,button:enabled:hover{outline:2px solid #e6ff00}
+#issue{width:100%;background:#39ff14;color:black;height:48px;border:none;margin-top:16px}
+#issue:disabled{background:#343934;color:#bbb;cursor:default}
+#summary{color:#ff6ec7;overflow-wrap:anywhere;line-height:1.7}p{color:#ddd}hr{border:0;border-top:1px dashed #39ff1477;margin:20px 0}
+@media(max-width:690px){article{grid-template-columns:1fr;gap:12px;margin-top:12px}section,aside{padding:12px}main{margin:14px auto}#map{gap:5px;font-size:13px}aside{position:sticky;bottom:0}hr{margin:8px 0}h2{font-size:18px}p{margin:5px 0}#issue{margin-top:6px}header{font-size:12px}}
+[hidden]{display:none}
+</style>
+<link rel="stylesheet" href="assets/css/navigation.css"><body class="scanlines"><main><header><div>SKYWINGS <em>// ACID RADIO</em></div><a href="index.html" id="back">← 修改資料</a></header><nav class="trail" aria-label="麵包屑"><a href="index.html">首頁</a><span aria-current="page">選擇座位</span></nav>
+<h1>選擇座位</h1><small>02 / 03　SEAT SELECTION</small>
+<article hidden><section><div class="legend"><span>□ 可選</span><em>■ 已選</em><span>× 已佔用</span></div>
+<div id="map"></div></section>
+<aside><small id="flight"></small><h2 id="city"></h2><p id="info"></p><hr>
+<div aria-live="polite"><b id="total"></b><div id="summary"></div></div>
+<button id="issue" disabled>確認座位並核發登機證 ↗</button></aside></article>
+<p id="notice">請先回到首頁填寫領票資料。</p></main>
+<script src="assets/js/trip.js"></script>
+  <script src="assets/js/seats.js"></script></body></html>
+

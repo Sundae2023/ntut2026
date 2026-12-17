@@ -1,0 +1,101 @@
+#svc{width:min(92%,1190px);margin:28px auto 60px;--lime:#39ff14;--pink:#ff6ec7;--acid:#e6ff00;font:16px/1.7 "Space Mono","Microsoft JhengHei",sans-serif}
+#svc header{padding:36px 4%;background:linear-gradient(90deg,#080909 2%,#080909ed 25%,#08090955),url('../img/01.jpg') center 55%/cover;border:1px solid #32642a}
+#svc h1{font:bold clamp(36px,6vw,76px)/1.2 sans-serif;margin:14px 0}
+#svc h2{font:bold clamp(20px,3vw,29px) sans-serif;color:white;margin:0}
+#svc section{margin:52px 0;scroll-margin-top:90px}
+#svc small{color:var(--pink);font: bold 13px monospace;letter-spacing:1px}
+#svc p,#svc label{color:#c5d2c2;font-size:15px;margin:12px 0}
+#svc .bar,#svc .jump{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#svc .jump{justify-content:start;margin-top:24px}
+#svc button,#svc select,#svc .jump a{padding:9px 15px;border:1px solid currentColor;background:#080a08;color:var(--lime);font:bold 14px/1.5 monospace;cursor:pointer}
+#svc button:hover,#svc .jump a:hover,#svc button[aria-pressed=true],#svc .action{color:#060906;background:var(--lime)}
+#svc .action:hover{background:var(--pink)}
+#svc :focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+#svc details{border-bottom:1px solid #275225;padding:12px}
+#svc summary{cursor:pointer;color:var(--acid);font-weight:bold}
+#rows,#plans{border-top:2px solid var(--lime);margin-top:18px;background:#0c100d}
+#rows summary{display:grid;grid-template-columns:1fr 2fr 1fr 1fr 1.4fr auto;align-items:center;gap:8px;list-style:none;font-size:16px}
+#rows summary:after{content:'＋';color:var(--pink)}
+#rows [open] summary:after{content:'−'}
+#rows summary:hover{color:white}
+#rows span{color:#d4e0d1}
+#rows b{color:var(--lime)}
+#rows b.alert{color:var(--pink)}
+#rows b.flip{animation:tick .36s ease}
+@keyframes tick{from{transform:rotateX(85deg)}}
+#hangar{margin:18px 0;border:1px solid var(--lime);background:repeating-linear-gradient(90deg,#39ff1411 0 1px,transparent 1px 42px),repeating-linear-gradient(#39ff1411 0 1px,transparent 1px 42px),#020604}
+#plane{width:95%;max-width:990px;margin:20px auto;position:relative;aspect-ratio:1280/375}
+#model{position:absolute;inset:0;background:url('../img/fleet.png') center top/100% auto no-repeat;mix-blend-mode:screen}
+#hangar.tech{background-color:#021741}
+#svc #pins button{position:absolute;transform:translate(-50%,-50%);border:2px solid #0a0a0a;color:black;background:var(--acid);padding:4px;width:34px;height:34px;box-shadow:2px 2px var(--pink)}
+#svc #pins button:hover{background:var(--pink)}
+#readout{padding:14px 18px;color:white;background:#111913;border-top:1px dashed #39732a}
+#modelname,#svc h3{font:bold 20px sans-serif;color:var(--acid)}
+#svc .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}
+#svc .tiles article{border:1px solid #457948;display:flex;flex-direction:column;padding:15px;gap:12px;min-width:0}
+#svc .tiles img{width:100%;aspect-ratio:1.75;object-fit:cover;filter:brightness(.8) saturate(1.25) contrast(1.15) hue-rotate(-14deg)}
+#svc .tiles p{margin:0}
+#svc .tiles details{padding:0 0 10px}
+#svc .tiles button{margin-top:auto}
+#svc .weather,#svc .deck{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:26px;border:1px solid #75349b;padding:18px;margin:18px 0}
+#rain{position:relative;overflow:hidden;background:#050714}
+#rain:before{content:'';position:absolute;inset:0;background:url('../img/t-v-neo-city-day.jpg') center/cover;filter:blur(var(--fog)) brightness(.65)}
+#rain canvas{width:100%;position:relative}
+#level{position:absolute;bottom:10px;left:10px;background:black;padding:8px;color:var(--acid)}
+#svc input{accent-color:#39ff14;vertical-align:middle}
+#slider{width:100%}
+#svc .weather label{display:block}
+#svc .deck{grid-template-columns:auto 1fr;background:#090e0c;border-color:var(--lime)}
+#dial{font:bold italic clamp(38px,7vw,88px) monospace;color:var(--acid)}
+#scope{width:100%;height:110px}
+@media(max-width:760px){#svc .tiles,#svc .weather{grid-template-columns:1fr}#rows summary{grid-template-columns:auto 1fr auto;font-size:14px}#rows summary:after{display:none}#rows b{grid-column:2/4}#svc .bar{gap:12px}#modelname{order:-1;width:100%}#svc .deck{gap:10px;padding:8px}#scope{height:65px}#svc #pins button{font-size:12px;width:27px;height:27px;padding:1px}#svc header{padding:20px 12px}#svc .jump a{padding:8px}}
+@media(prefers-reduced-motion:reduce){#rows b.flip{animation:none}}
+#svc .track{min-width:0}
+.track a{color:#c3f6bb;text-decoration:underline;text-underline-offset:3px}
+#svc .track p{font-size:12px;margin:4px 0}
+#rain canvas{display:block}
+#rain:before{filter:blur(var(--fog)) brightness(.72) saturate(.8)}
+
+
+#track-position{width:100%;margin-top:12px}
+#scope{display:block;min-width:0}
+#svc .fleet-header{gap:12px}
+#svc #mode,#svc .fleet-controls button{
+ background:#111c13;color:#a7ff91;border:1px solid #4e8550;
+ border-left:4px solid #39ff14;min-height:42px;white-space:nowrap;
+ clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%)
+}
+#svc #mode:before{content:'◇';margin-right:8px;color:#ff6ec7}
+#svc #mode[aria-pressed=true]{color:#01101a;background:#68ecff;border-color:#68ecff}
+#svc #mode[aria-pressed=true]:before{content:'◆';color:#01101a}
+.fleet-controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:15px}
+.fleet-controls strong{text-align:center}
+.fleet-controls button span{color:#ff6ec7}
+#svc .fleet-controls button:hover,#svc #mode:hover{background:#39ff14;color:#031005}
+#svc :is(.fleet-controls button,#mode,#pins button):focus-visible{box-shadow:inset 0 0 0 2px #ff6ec7}
+#svc #pins button{border:1px solid #e6ff00;color:#e6ff00;background:#0b120f;width:32px;height:32px;box-shadow:0 0 0 2px #081209;clip-path:polygon(25% 0,75% 0,100% 25%,100% 75%,75% 100%,25% 100%,0 75%,0 25%)}
+#svc #pins button:is(:hover,[aria-pressed=true]){background:#e6ff00;color:#0b120f}
+@media(max-width:600px){
+ .fleet-controls{grid-template-columns:1fr 1fr;gap:8px}.fleet-controls strong{grid-area:1/1/2/3;text-align:left;font-size:17px}
+ .fleet-controls #prev{grid-area:2/1}.fleet-controls #next{grid-area:2/2}
+ #svc #pins button{width:27px;height:27px}
+}
+
+#hangar.tech{background:#061223}
+#engineering[hidden],#plane[hidden]{display:none}
+.drawing-caption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #4584a3;color:#a8eaff;font-size:14px}
+.drawing-caption strong{color:#e4fbff}
+.drawing-views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:12px;gap:9px}
+.drawing-views figure{margin:0;border:1px solid #274963}
+.drawing-image{aspect-ratio:3/2;background:url('../img/fleet-orthographic.png') var(--drawing-column,0%) var(--drawing-row,0%)/300% 300% no-repeat}
+.drawing-views figure:nth-child(2){--drawing-column:50%}
+.drawing-views figure:nth-child(3){--drawing-column:100%}
+.drawing-views figcaption{padding:8px 10px;border-top:1px solid #274963;color:#a8eaff;font-size:12px}
+@media(max-width:620px){.drawing-views{grid-template-columns:1fr}.drawing-caption{padding:10px 12px}}
+#hangar{position:relative}
+#fleet-preview{position:absolute;z-index:5;pointer-events:none;width:min(215px,calc(100% - 16px));padding:8px 10px;background:#06100eee;border:1px solid #39ff14;box-shadow:3px 3px #ff6ec7}
+#fleet-preview[hidden]{display:none}
+#svc #fleet-preview small{font-size:10px;color:#ff6ec7}
+#fleet-preview strong{display:block;font:bold 15px/1.4 sans-serif;color:#e6ff00}
+#svc #fleet-preview p{margin:3px 0 0;color:#e5eee3;font:12px/1.45 sans-serif}
+#hangar.tech #fleet-preview{border-color:#65efff}

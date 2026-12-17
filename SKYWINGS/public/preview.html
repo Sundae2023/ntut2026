@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SKYWINGS // 電子登機證</title>
+<link rel="stylesheet" href="assets/css/styles.css"><link rel="stylesheet" href="assets/css/pass.css">
+<link rel="stylesheet" href="assets/css/navigation.css"><body class="scanlines"><main>
+<header><div class="brand"><b>S</b> SKYWINGS <em>// ACID RADIO</em></div><small>▂▄▆█　FREQUENCY 88.8</small></header><nav class="trail" aria-label="麵包屑"><a href="index.html">首頁</a><span aria-current="page">登機證預覽</span></nav>
+<h1>請先領取登機證</h1>
+<article hidden><section>
+<div class="row strip"><small>SKYWINGS // BOARDING PASS</small><span>✈　<span id="flight"></span></span></div>
+<figure><img alt=""><small class="tag" id="sector"></small><strong id="city"></strong><span id="area"></span></figure>
+<div class="row data"><div>起飛日<b id="date"></b></div><div>旅客人數<b id="count"></b></div><div>登機門<b>03</b></div></div><div id="places"></div></section>
+<aside><div><small>SECTOR</small><strong id="code"></strong></div>
+<div class="freq">ACID RADIO<br><b>88.8</b> MHz</div>
+<div><i></i><small id="serial"></small></div></aside></article>
+<p role="status"></p><footer><a href="index.html">← 返回首頁</a><span>主題體驗票券，無實際搭機效力</span><button class="hard-shadow-purple hard-hover" hidden onclick="print()">列印 / 存成 PDF</button></footer></main>
+<script>
+const pics=['masayuki-koyama-shota11-sharp-00000.jpg','t-v-neo-city-day.jpg','September 02 2018 at 10_43PM.jpg','01.jpg']
+
+const {route,date,count,id,state,seats}=Object.fromEntries(new URLSearchParams('route=0&date=2026-12-26&count=1&id=3991098363&seats=3A&state=offline'))
+if(/^[0-3]$/.test(route)&&/^\d{4}-\d\d-\d\d$/.test(date)&&/^([1-9]|10)$/.test(count)&&/^\d{2,10}$/.test(id)){
+const [city,area,code]=[['霓虹不夜城','新東京 // NEON TOKYO','07'],['酸雨電路區','九龍寨城 // KOWLOON CIRCUIT','NC'],['數據庇護所','地下雲端 // UNDERCLOUD','DH'],['賽博城','未知 // UNKNOWN','00']][route]
+document.querySelector('img').src='assets/img/'+pics[route]
+document.querySelector('img').alt=city
+document.querySelector('#sector').textContent=['SECTOR-7','NIGHT-CITY','DATA-HAVEN','UNKNOWN'][route]
+for(const [key,val] of Object.entries({city,area,code,date,count:count+' 人',serial:'SW-'+id,flight:'SW 00'+(+route+1)}))document.getElementById(key).textContent=val
+if(seats)document.getElementById('places').textContent='座位 // SEATS　'+seats.split(',').join(' · ')
+document.querySelector('h1').textContent='登機證已核發'
+document.querySelectorAll('[hidden]').forEach(el=>el.hidden=false)
+document.querySelector('p').textContent=({sent:'寄件伺服器已接受郵件，請查看收件匣或垃圾郵件。',offline:'尚未連接寄信服務，Email 未寄出。請先保存登機證。',failed:'寄送失敗，請先保存登機證。',limited:'寄送次數已達上限，Email 未寄出。請先保存登機證。'})[state]||'無法確認寄送結果，請先保存登機證並檢查信箱。'
+}
+</script></html>
+
+
+
+
+
+

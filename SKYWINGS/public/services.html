@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SKYWINGS ACID RADIO — 飛行服務中心。頭等艙、賽博住宿、酸雨防護。">
+  <title>SKYWINGS // 飛行服務中心</title>
+  <link rel="stylesheet" href="assets/css/base.css">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/navigation.css"><link rel="stylesheet" href="assets/css/services.css"></head>
+<body class="bg-acid-black text-acid-green font-mono antialiased scanlines selection:bg-acid-pink selection:text-acid-black">
+
+  <!-- NAVBAR（同 index） -->
+  <nav class="border-b-2 border-acid-green bg-acid-black sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <span class="w-8 h-8 bg-acid-green text-acid-black flex items-center justify-center text-sm font-bold">S</span>
+          <span class="text-lg font-bold tracking-[0.3em] uppercase glitch-hover">SKYWINGS</span>
+          <span class="text-[10px] text-acid-pink tracking-widest hidden sm:inline">// ACID RADIO</span>
+        </a>
+        <div class="hidden md:flex items-center gap-1 text-xs tracking-widest">
+          <a href="index.html" class="px-3 py-2 border border-acid-green/40 text-acid-green/60 hover:border-acid-green hover:text-acid-green">01_HOME</a>
+          <a href="services.html" class="px-3 py-2 border border-acid-green text-acid-green bg-acid-green/10">02_SERVICES</a>
+          <a href="blog.html" class="px-3 py-2 border border-acid-green/40 text-acid-green/60 hover:border-acid-green hover:text-acid-green">03_BLOG</a>
+          <a href="contact.html" class="px-3 py-2 border border-acid-green/40 text-acid-green/60 hover:border-acid-green hover:text-acid-green">04_CONTACT</a>
+        </div>
+        <div class="flex items-center gap-3">
+          <button onclick="openBookingModal()" class="hidden sm:inline-block px-4 py-2 bg-acid-green text-acid-black text-xs font-bold tracking-widest hard-shadow-purple hard-hover">領取登機證</button>
+          <button onclick="toggleMobileMenu()" class="md:hidden text-acid-green p-2 text-lg"><i class="fa-solid fa-bars" id="mobile-menu-icon"></i></button>
+        </div>
+      </div>
+      <div id="mobile-menu" class="hidden md:hidden py-3 border-t border-acid-green/30 flex flex-col gap-1 text-xs tracking-widest">
+        <a href="index.html" class="px-3 py-2 border border-acid-green/30 text-acid-green/60">01_HOME</a>
+        <a href="services.html" class="px-3 py-2 border border-acid-green text-acid-green">02_SERVICES</a>
+        <a href="blog.html" class="px-3 py-2 border border-acid-green/30 text-acid-green/60">03_BLOG</a>
+        <a href="contact.html" class="px-3 py-2 border border-acid-green/30 text-acid-green/60">04_CONTACT</a>
+        <button onclick="openBookingModal(); toggleMobileMenu()" class="mt-2 px-3 py-2 bg-acid-green text-acid-black font-bold tracking-widest">領取登機證</button>
+      </div>
+    </div>
+  </nav><nav class="trail" aria-label="麵包屑"><a href="index.html">首頁</a><span aria-current="page">飛行服務中心</span></nav>
+
+  <main class="flex-grow">
+
+    <div id="svc">
+<header><small>CHANNEL 02　 /　 NEON BAY　 /　 2077</small><h1>飛行服務中心</h1>
+<p>從河口塔台出發。查班次、挑艙位，或先聽一段雲層上方的廣播。</p>
+<div class="jump"><a href="#depart">01 航班</a><a href="#fleet">02 機隊</a><a href="#cabins">03 艙等</a><a href="#stays">04 住宿</a><a href="#storm">05 酸雨</a><a href="#radio">06 廣播</a></div></header>
+<section id="depart"><div class="bar"><h2>01　離港看板</h2><small>模擬班表　/　塔台時間 <time></time></small></div>
+<div id="rows"></div></section>
+<section id="fleet"><div class="bar fleet-header"><h2>02　飛行載具資料庫</h2><button id="mode" aria-pressed="false">啟用工程視圖</button></div>
+<div id="hangar"><div id="plane"><div id="model"></div><div id="pins"></div></div><div id="engineering" hidden>
+   <div class="drawing-caption"><strong id="drawing-id"></strong><span>三視圖 / 概念示意</span></div>
+   <div class="drawing-views">
+     <figure><div class="drawing-image" role="img" aria-label="機體俯視圖"></div><figcaption>俯視　PLAN</figcaption></figure>
+     <figure><div class="drawing-image" role="img" aria-label="機體側視圖"></div><figcaption>側視　SIDE</figcaption></figure>
+     <figure><div class="drawing-image" role="img" aria-label="機體正視圖"></div><figcaption>正視　FRONT</figcaption></figure>
+   </div>
+ </div><div id="fleet-preview" hidden aria-hidden="true"><small></small><strong></strong><p></p></div><div id="readout" aria-live="polite"></div></div>
+<div class="fleet-controls"><button id="prev" aria-label="上一架機型"><span aria-hidden="true">◀</span> 上一架</button><strong id="modelname" aria-live="polite"></strong><button id="next" aria-label="下一架機型">下一架 <span aria-hidden="true">▶</span></button></div><p id="spec"></p></section>
+<section id="cabins"><h2>03　選擇艙等</h2><div class="tiles" id="classes"></div></section>
+<section id="stays"><h2>04　抵達後住哪裡？</h2><div class="tiles" id="hotels"></div></section>
+<section id="storm"><h2>05　酸雨防護模擬器</h2>
+<div class="weather"><div id="rain"><canvas width="720" height="380"></canvas><strong id="level"></strong></div>
+<div><small>ACID INDEX　/　影響模擬班表</small><label for="slider">拖動滑桿調整酸雨等級</label><input id="slider" type="range" min="1" max="5" value="2">
+<div class="bar">01<span>02</span>03<span>04</span>05</div><p id="metrics"></p><p id="warning" role="status"></p><a href="#depart">查看航班變化 ↑</a></div></div>
+<div id="plans"></div></section>
+<section id="radio"><div class="bar"><h2>06　神經連結娛樂</h2><small>ACID RADIO　//　五頻道選曲</small></div>
+<div class="deck"><strong id="dial">88.8</strong><canvas id="scope" width="800" height="132" aria-hidden="true"></canvas></div>
+<audio id="radio-player" preload="none"></audio>
+<div class="bar"><select id="channel" aria-label="廣播頻道"><option>88.8　ACID RADIO</option><option>91.3　NEON DREAM</option><option>95.7　RAIN DISTRICT</option><option>99.9　GRID RUNNER</option><option>00.0　UNKNOWN</option></select>
+<button id="play">▶ 播放</button><label>音量 <input id="volume" type="range" min="0" max="100" value="30"></label></div><div class="track"><input id="track-position" type="range" min="0" max="1" step="0.1" value="0" aria-label="播放進度" disabled><p><a id="track-source"></a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p><small id="radio-status" role="status"></small></div></section>
+<details><summary>影像來源　/　CREDITS</summary><p>機型為 SKYWINGS 原創概念圖。三種艙等、電路旅棧與記憶套房使用專案提供的圖片。</p><div class="jump" id="credits"></div></details>
+</div>
+<!-- 塔台狀態 -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      <div class="border-2 border-acid-purple p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <p class="text-xs text-acid-purple tracking-[0.3em] mb-1">// TOWER STATUS</p>
+          <p class="text-sm text-acid-green/60 tracking-wider">塔台時間 <span id="tower-clock" class="text-acid-yellow">--:--:--</span> // 今日已核發 <span class="text-acid-pink">47</span> 張登機證</p>
+        </div>
+        <div class="flex gap-2">
+          <span class="w-2 h-2 bg-acid-green animate-pulse"></span>
+          <span class="w-2 h-2 bg-acid-green animate-pulse" style="animation-delay:0.2s"></span>
+          <span class="w-2 h-2 bg-acid-green animate-pulse" style="animation-delay:0.4s"></span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER（同 index） -->
+  <footer class="border-t-2 border-acid-green bg-acid-black text-acid-green/40 text-[10px] tracking-wider pt-12 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8 pb-10">
+      <div class="space-y-3">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 bg-acid-green text-acid-black flex items-center justify-center text-xs font-bold">S</span>
+          <span class="text-sm font-bold text-acid-green tracking-[0.2em]">SKYWINGS</span>
+        </div>
+        <p class="leading-relaxed text-acid-green/30">雲端旅行社酸性廣播站。航班、登機證、塔台廣播。目的地未知，沿途有酸雨。</p>
+        <div class="flex gap-3 text-acid-green/40 text-sm">
+          <a href="#" class="hover:text-acid-pink"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#" class="hover:text-acid-pink"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="hover:text-acid-pink"><i class="fa-brands fa-github"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="text-acid-yellow font-bold text-xs mb-3 tracking-[0.2em]">頻道</h4>
+        <ul class="space-y-1.5">
+          <li><a href="index.html" class="hover:text-acid-green">01_HOME</a></li>
+          <li><a href="services.html" class="hover:text-acid-green">02_SERVICES</a></li>
+          <li><a href="blog.html" class="hover:text-acid-green">03_BLOG</a></li>
+          <li><a href="contact.html" class="hover:text-acid-green">04_CONTACT</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-acid-yellow font-bold text-xs mb-3 tracking-[0.2em]">訊號</h4>
+        <ul class="space-y-1.5">
+          <li><a href="#" class="hover:text-acid-green">酸雨預報</a></li>
+          <li><a href="#" class="hover:text-acid-green">登機證查驗</a></li>
+          <li><a href="#" class="hover:text-acid-green">塔台 FAQ</a></li>
+          <li><a href="#" class="hover:text-acid-green">隱私頻道</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-acid-yellow font-bold text-xs mb-3 tracking-[0.2em]">訂閱塔台廣播</h4>
+        <p class="mb-3 text-acid-green/30">不錯過任何起飛。</p>
+        <form onsubmit="handleNewsletter(event)" class="flex gap-2">
+          <input type="email" placeholder="YOUR@EMAIL" required class="bg-transparent border border-acid-green/40 text-acid-green px-2 py-1.5 w-full text-[10px] focus:outline-none focus:border-acid-pink placeholder:text-acid-green/20">
+          <button class="bg-acid-green text-acid-black font-bold px-3 text-[10px] tracking-widest">JOIN</button>
+        </form>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-acid-green/20 pt-5 text-center text-acid-green/20">
+      &copy; 2026 SKYWINGS ACID RADIO // 訊號發射中 // 所有頻道保留
+    </div>
+  </footer>
+
+  <!-- BOOKING MODAL（同 index） -->
+  <dialog id="booking-modal" aria-labelledby="booking-title"></dialog><div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2"></div>
+  <script src="assets/js/trip.js"></script>
+  <script src="assets/js/main.js"></script>
+<script src="assets/js/radio-tracks.js"></script><script src="assets/js/radio-spectrum.js"></script><script src="assets/js/services.js"></script></body>
+</html>
+
+
+
+
